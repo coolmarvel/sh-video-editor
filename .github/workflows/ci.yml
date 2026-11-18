@@ -1,7 +1,7 @@
 # sh-video-editor CI. 층 구조·전제·로컬 대응 명령은 docs/guides/testing.md.
 #  - PR·main 푸시: lint-unit, engine(clippy·빌드·엔진 기능 테스트·워크플로 회귀), typecheck, web(e2e 데스크톱 1440 + 모바일 390 뷰포트),
 #    desktop(xvfb e2e). web·desktop·typecheck 는 engine 의 산출물(artifact engine-build)을 받아 쓴다.
-#  - nightly(schedule)·수동: vendor-ci(이식 엔진 cargo xtask ci, 느림).
+#  - 수동(workflow_dispatch 입력 vendor_ci): vendor-ci(이식 엔진 cargo xtask ci, 느림).
 #  - 수동(workflow_dispatch 입력 windows_installer): cargo-xwin 으로 Windows .node 를 크로스 빌드해 NSIS 인스톨러를 artifact 로.
 # 메모리: 7GB 러너 기준으로 CARGO_BUILD_JOBS=3(docs/guides/packaging.md 실측과 같은 값). 러너가 커지면 올린다.
 name: CI
@@ -10,9 +10,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    # 매일 18:00 UTC = 03:00 KST. vendor-ci 만 돈다
-    - cron: '0 18 * * *'
   workflow_dispatch:
     inputs:
       windows_installer:
@@ -39,7 +36,6 @@ env:
 jobs:
   lint-unit:
     name: lint + 단위 테스트(커버리지)
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -64,7 +60,6 @@ jobs:
 
   engine:
     name: 엔진 clippy + 빌드(napi Linux, wasm) + 기능 테스트
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -215,8 +210,8 @@ jobs:
           retention-days: 7
 
   vendor-ci:
-    name: 이식 엔진 cargo xtask ci (nightly)
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.vendor_ci)
+    name: 이식 엔진 cargo xtask ci (수동)
+    if: github.event_name == 'workflow_dispatch' && inputs.vendor_ci
     runs-on: ubuntu-latest
     timeout-minutes: 240
     defaults:

@@ -154,13 +154,13 @@ pub fn stats() -> PoolStats {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::Chroma;
     use std::sync::{Mutex, PoisonError};
 
     /// The shelves are process-global, so these tests must not interleave on the test threads.
-    static SERIAL: Mutex<()> = Mutex::new(());
+    pub(crate) static SERIAL: Mutex<()> = Mutex::new(());
 
     /// The plane shelves may hold up to this much alongside the float shelf in a test binary.
     const U8_BYTES_UPPER_BOUND: usize = 2 * MAX_BYTES;

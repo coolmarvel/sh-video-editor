@@ -1,7 +1,7 @@
 ---
 title: 세션 로그
 created: 2026-10-14
-updated: 2026-10-16
+updated: 2026-11-18
 domain: development
 ---
 
@@ -11,6 +11,20 @@ domain: development
 (커밋은 검증 통과 후 에이전트가, 성긴 단위. git history 를 이력 SSOT 로 삼지 않는다.)
 
 블록 형식: `## YYYY-MM-DD - 제목` 아래에 **요청/피드백, 수정, 검증, 다음** 순서로 간결하게.
+
+## 2026-11-18 - Nightly CI 실패 원인 두 건 수정 및 스케줄 비활성화
+
+- **요청**: GitHub Actions 실패 알림 메일이 반복 수신되어 전체 저장소의 CI 설정과 실패 원인을 조사한 뒤, 코드 수정과 Nightly 스케줄 비활성화를 함께 반영.
+- **원인**:
+  - `.github/workflows/ci.yml` 의 `schedule`(`0 18 * * *` UTC)이 매일 `vendor-ci` 를 실행함.
+  - (1) GitHub 러너의 Rust `stable` 이 `1.100.0` 으로 올라가면서 새로 강화된 `clippy::needless_bool` 규칙이 `crates/hevc/src/filter.rs:426` 의 `if ... { return false; } true` 에서 컴파일 오류를 냄 (최근 5일 연속 실패). `crates/h264/src/decoder.rs:124` 에도 같은 패턴이 있음.
+  - (2) `crates/frame/src/pool.rs:242` 의 `pool::tests::recycled_frames_feed_the_next_take_unless_still_shared` 가 실행 중일 때 같은 테스트 바이너리의 `crates/frame/src/lib.rs:849` `tests::a_recycled_buffer_never_leaks_its_old_contents` 가 `SERIAL` 잠금 없이 `recycle_f32` 와 `take_f32_overwritten` 을 호출해 전역 `REUSED` 카운터를 올려 간헐적으로 실패함 (4회 실패).
+- **수정**:
+  - `packages/engine/vendor/filmcraft/crates/hevc/src/filter.rs`, `crates/h264/src/decoder.rs`: 마지막 `if ... { return bool; } bool` 을 불리언 식 반환으로 정리.
+  - `packages/engine/vendor/filmcraft/crates/frame/src/pool.rs`, `crates/frame/src/lib.rs`: `pool::tests::SERIAL` 을 `pub(crate)` 로 열어 `a_recycled_buffer_never_leaks_its_old_contents` 도 같은 잠금을 잡게 직렬화.
+  - `.github/workflows/ci.yml`, `docs/guides/testing.md`: 코드 변경이 없을 때 불필요하게 도는 `schedule` 트리거를 제거하고 `vendor-ci` 는 `workflow_dispatch`(`inputs.vendor_ci`) 수동 실행으로만 남김.
+- **검증**: vendor `cargo fmt --check`, `cargo clippy --workspace --all-targets --release -- -D warnings`, `cargo test --release -p filmcraft-frame -p filmcraft-hevc -p filmcraft-h264`, `cargo xtask layers/assets/wasm`, 루트 `prettier --check .` 통과.
+- **다음**: 푸시 뒤 GitHub Actions(`lint-unit`, `engine`, `typecheck`, `web`, `desktop`) 통과 확인.
 
 ## 2026-10-29 - 하네스 훅 입력 결함 수정 (코드·버전 변경 없음)
 

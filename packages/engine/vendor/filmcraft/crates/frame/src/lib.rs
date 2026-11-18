@@ -847,6 +847,7 @@ mod tests {
     /// (here NaN, which the pool gives back as it was) the result is the one a fresh buffer gives.
     #[test]
     fn a_recycled_buffer_never_leaks_its_old_contents() {
+        let _serial = pool::tests::SERIAL.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         // big enough for the float images to be worth keeping (64 KiB), at sizes no other test of this
         // binary converts, so the poisoned buffer is the one the next conversion takes
         let poison = |len: usize| pool::recycle_f32(vec![f32::NAN; len]);

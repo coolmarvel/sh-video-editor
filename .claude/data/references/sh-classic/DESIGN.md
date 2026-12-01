@@ -87,6 +87,32 @@ tokens:
     stage-checker-b: "#2a2c32"
     tree-line: "#9aa0a8"
     tree-box: "#7b8490"
+    icon-blue: "#2F7ED8"
+    icon-blue-dark: "#1A5499"
+    icon-blue-light: "#CFE3F9"
+    icon-green: "#3AA14B"
+    icon-green-dark: "#237A33"
+    icon-green-light: "#D3EECF"
+    icon-orange: "#F28C1E"
+    icon-orange-dark: "#B0600D"
+    icon-orange-light: "#FDE3C3"
+    icon-red: "#E0413A"
+    icon-red-dark: "#A8261F"
+    icon-red-light: "#FAD5D2"
+    icon-purple: "#8C58C7"
+    icon-purple-dark: "#62389C"
+    icon-purple-light: "#E8DCF7"
+    icon-teal: "#16A2A0"
+    icon-teal-dark: "#0D7473"
+    icon-teal-light: "#CAEDEC"
+    icon-yellow: "#F7C531"
+    icon-yellow-dark: "#A27904"
+    icon-yellow-light: "#FFF1C2"
+    icon-line: "#56616F"
+    icon-line-light: "#A7B0BC"
+    icon-ink: "#2D3540"
+    icon-paper: "#FFFFFF"
+    icon-paper-shade: "#E2E7EE"
   gradients:
     chrome: "linear-gradient(to bottom, #f4f4f4 0%, #dfdfdf 100%)"
     toolbar: "linear-gradient(to bottom, #fafbff 0%, #eaeaea 100%)"
@@ -128,6 +154,7 @@ tokens:
     control-lg: 28px
     tool-button: 24px
     icon: 16px
+    icon-large: 32px
     titlebar: 28px
     menubar: 22px
     toolbar: 30px
@@ -617,6 +644,9 @@ PACS 뷰어, 메신저 PC 판)의 문법을 지금 기술로 다시 만든다.
 
 - 크롬 글자는 14px 를 넘지 않는다. 16px 는 문서·안내 페이지 제목에만.
 - 글자 크기는 정수 px 만. 11.5px 같은 값은 힌팅이 흐트러져 글자가 흐려진다.
+- 눈금자 숫자·배지 같은 작은 표시 글자도 **10px 미만으로 쓰지 않고**, 돋움으로 그리지 않는다(작은 크기에서 비트맵 글리프라 깨진다 —
+  SH Form Designer 눈금자 8px 돋움, 2026-12-01). 실측: 한글 2024 리본 라벨은 맑은 고딕 12px(body 와 같음), 눈금자 숫자 9~10px.
+- Avalonia 앱은 12 이상을 쓴다 — 글자 힌팅 기본값이 Full(작은 글자를 픽셀 격자에 맞춤). 11.3 은 힌팅을 조절할 수 없다.
 - 크롬 글자의 굵게는 실제 굵은 글꼴(맑은 고딕 Bold)로만 그린다. 굵은 글꼴이 없는 돋움·굴림을 UI 글꼴로 쓰지 않는다.
   흉내 낸 굵게는 12px 에서 획이 번진다. 다만 `font-synthesis` 를 전역으로 끄지 않는다: 굴림 본문(`--sh-font-family-content`)의
   사용자 굵게가 사라진다.
@@ -759,10 +789,19 @@ PACS 뷰어, 메신저 PC 판)의 문법을 지금 기술로 다시 만든다.
 
 ## 7. Iconography
 
-- 16px 단색 선 아이콘, 선 두께는 화면에서 1~1.25px 고정(확대돼 2px 넘지 않게), 픽셀 격자 정렬(crispEdges).
-- 색은 `currentColor`(글자색). 켜진 도구의 아이콘은 `--sh-color-accent-pressed`. 비활성 불투명도 0.35.
-- 에디터처럼 아이콘이 많은 화면은 채색 픽토그램 변형을 쓸 수 있다(1px 윤곽 + 흰 면 + 강조색 면).
-- 아이콘은 직접 그리거나 공개 라이선스(Lucide 등)에서 가져온다. 남의 제품 아이콘 이미지를 복사하지 않는다.
+**데스크톱 앱(리본·도구모음·트리)은 두 색 평면 아이콘이 기본이다** (0.1.3, 2026-12-01 — SH Form Designer·SH e-Consent 실적용).
+가는 단색 선 아이콘(1.15px 회색)은 한글 2024 같은 사무용 프로그램 옆에서 "잘 안 보인다"는 피드백을 받았다.
+
+- **격자·크기**: 16×16 격자(`--sh-size-icon`). 리본 큰 버튼은 같은 아이콘의 32×32 그림(`--sh-size-icon-large`)을 따로 그린다 —
+  16 그림을 2배로 키우는 것은 정수 배율이라 괜찮지만, 24 같은 비정수 배율은 흐려진다.
+- **픽셀 맞춤**: 1px 윤곽은 x.5 좌표(픽셀 가운데), 면의 가장자리는 정수 좌표. 작은 글자·화살표(PDF·B·U·fx·체크)는 픽셀 단위로 그린다.
+  원·대각선은 어쩔 수 없이 부드럽게 보이므로 크게 쓰지 않는다. 겹친 면은 nonzero 채움(구멍 방지).
+- **색**: `--sh-color-icon-*` 팔레트만. 색 면은 `-light` 또는 기본색, 윤곽은 같은 색의 `-dark`. 종이·문서 몸통은 `paper` 면 + `line` 윤곽,
+  종이 안 글줄은 `line-light`, 글자 아이콘은 `ink`. 의미 색: 파랑 = 입력 컨트롤·문서 동작, 초록 = 추가·확인, 빨강 = 삭제·경고,
+  보라 = 섹션·구조, 청록 = 데이터, 주황 = 계산·나누기, 노랑 = 강조·폴더.
+- **상태**: 비활성은 불투명도 0.35~0.4(색은 그대로). 켜진 도구는 버튼 면(`accent-subtle`)으로 표시하고 아이콘 색은 바꾸지 않는다.
+- 웹 문서·안내 페이지처럼 아이콘이 적은 화면은 16px 단색 선 아이콘(`currentColor`, 1~1.25px, crispEdges)을 써도 된다.
+- 아이콘은 직접 그리거나 공개 라이선스(Lucide 등)에서 가져온다. 남의 제품 아이콘 이미지를 복사하지 않는다(모양·메타포 모두 clean-room).
 
 ## 8. Motion
 

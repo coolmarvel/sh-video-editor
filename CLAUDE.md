@@ -129,11 +129,13 @@ cd packages/engine/vendor/filmcraft && cargo run -p filmcraft-cli -- commands   
 
 ## 디자인 시스템 (sh-classic)
 
-디자인 레퍼런스: **sh-classic dark** (`sh-design-system` 0.1.1, `sh-ds.json`). oh-my-design 은 쓰지 않는다.
+디자인 레퍼런스: **sh-classic dark** (`sh-design-system` 0.1.3, `sh-ds.json`). oh-my-design 은 쓰지 않는다.
 디자인 계약은 루트 **`DESIGN.md`** (프로젝트 소유, 커밋 대상). 색·간격·부품 구조는 거기서만 정하고 코드에 임의 값을
 넣지 않는다. 부품 모양은 `design-tokens/css/sh-classic.css`, 화면 배치는 `packages/editor/src/shell/layout.css`.
 토큰 갱신: `npx -y github:coolmarvel/sh-design-system update`. 편집기 전용 부품(타임라인 클립, 스크러버)이 필요하면
 DESIGN.md 4절에 계약을 먼저 쓰고 만든다.
+도구모음·트리 아이콘은 16 격자 두 색 평면 그림(DESIGN.md 7절)이고 색은 `packages/editor/src/shell/icon-palette.ts`
+(`--sh-color-icon-*`)만 쓴다. 다크 바탕에서는 면이 모양을 만든다(`-dark`·`line`·`ink` 만으로 그리지 않는다).
 
 ## 하네스 (Harness Engineering)
 

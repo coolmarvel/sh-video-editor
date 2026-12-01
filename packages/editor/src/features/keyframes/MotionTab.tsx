@@ -8,7 +8,7 @@ import { hasVideoEffects } from '../effects/store';
 import type { ParamDef } from '../effects/types';
 import type { InspectorContext } from '../inspector/registry';
 import type { ClipInfo } from '../timeline/types';
-import { ChevronIcon, DiamondIcon } from './icons';
+import { DiamondIcon, KeyframeNavIcon } from './icons';
 import { INTERPOLATIONS, MOTION_ROWS, type Interpolation, type KeyframeValue, type MotionRow, mediaTimeAt, paramKey, rowRange } from './model';
 import { MOTION_PRESETS } from './presets';
 import { keyframeCount, keyframeUnderPlayhead, useKeyframes, valueNow } from './store';
@@ -77,7 +77,7 @@ export function MotionTab(ctx: InspectorContext) {
           aria-label="이전 키프레임"
           onClick={() => void act.goToNeighbour(clipId, -1)}
         >
-          <ChevronIcon direction={-1} />
+          <KeyframeNavIcon direction={-1} />
         </button>
         <button
           type="button"
@@ -87,7 +87,7 @@ export function MotionTab(ctx: InspectorContext) {
           aria-label="다음 키프레임"
           onClick={() => void act.goToNeighbour(clipId, 1)}
         >
-          <ChevronIcon direction={1} />
+          <KeyframeNavIcon direction={1} />
         </button>
         <span className="kf-toolbar__hint">
           {under ? '마름모를 누르면 플레이헤드 위치에 키프레임을 넣거나 뺍니다.' : '플레이헤드를 이 클립 위로 옮기세요.'}
@@ -109,7 +109,7 @@ export function MotionTab(ctx: InspectorContext) {
               title={current ? '플레이헤드의 키프레임 지우기' : count > 0 ? '플레이헤드에 키프레임 추가' : '애니메이션 시작(여기에 첫 키프레임)'}
               onClick={() => void act.toggleAt(clipId, row.effect, row.param)}
             >
-              <DiamondIcon filled={current !== undefined} />
+              <DiamondIcon filled={current !== undefined} animated={count > 0} />
             </button>
             {count > 0 ? (
               <div className="kf-row__detail">

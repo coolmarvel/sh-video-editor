@@ -41,18 +41,12 @@
 .kf-row .fx-param {
   min-width: 0;
 }
+/* 마름모 색은 그림에 들어 있다(icons.tsx DiamondIcon, DESIGN.md 4.22). 켜짐은 도구 버튼 면이 표시한다 */
 .kf-toggle {
   width: var(--sh-size-control-md);
   height: var(--sh-size-control-md);
   padding: 0;
   justify-content: center;
-  color: var(--sh-color-text-secondary);
-}
-.kf-toggle[data-animated='true'] {
-  color: var(--sh-color-accent-pressed);
-}
-.kf-toggle[aria-pressed='true'] {
-  color: var(--sh-color-accent);
 }
 .kf-row__detail {
   grid-column: 1 / span 2;

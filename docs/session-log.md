@@ -1,7 +1,7 @@
 ---
 title: 세션 로그
 created: 2026-10-14
-updated: 2026-11-18
+updated: 2026-12-01
 domain: development
 ---
 
@@ -11,6 +11,36 @@ domain: development
 (커밋은 검증 통과 후 에이전트가, 성긴 단위. git history 를 이력 SSOT 로 삼지 않는다.)
 
 블록 형식: `## YYYY-MM-DD - 제목` 아래에 **요청/피드백, 수정, 검증, 다음** 순서로 간결하게.
+
+## 2026-12-01 - sh-design-system 0.1.3 적용: 두 색 평면 아이콘, 작은 글자 규칙 (v0.1.12)
+
+- **요청**: sh-design-system 을 0.1.3 으로 올려 쓰는 앱 전체에 적용(아이콘 색표·큰 아이콘 토큰, 맑은 고딕·10px 미만 금지·정수 px, 데스크톱
+  두 색 평면 아이콘). 깨지거나 맞지 않는 부분은 프로젝트에 맞게. 검증 뒤 커밋·푸시, CI 확인, 인스톨러 전달까지 위임.
+- **토큰**: `sh-ds update` 로 `sh-ds.json` 0.1.3, `design-tokens/css/tokens.css` 에 `--sh-color-icon-*` 26개 + `--sh-size-icon-large`
+  (dark 테마, `sh-classic.css` 는 변화 없음), 참고 사본 `.claude/data/references/sh-classic/DESIGN.md`.
+- **글자**: 이미 맞음을 확인만 함. UI 글꼴은 `--sh-font-family-ui`(맑은 고딕), 돋움 없음, 모든 `font-size` 가 토큰(최소 caption 11),
+  비정수 px·letter-spacing·대문자 변환 없음. 자막·텍스트 클립의 Pretendard 는 엔진이 영상에 그리는 글꼴이라 그대로.
+- **아이콘** (DESIGN.md 7절, 공용 팔레트 `packages/editor/src/shell/icon-palette.ts`): currentColor 단색 선 아이콘을 16 격자 두 색 평면
+  그림으로 다시 그림. 미디어 트리 유형 다섯 종(`features/media/icons.tsx`: 영상 파랑 필름, 소리 청록 음표, 사진 하늘·초록 풍경, 편집본
+  보라 클립 두 줄, 그 밖 흰 종이), 재생 조작 여섯(`monitor/MonitorPanel.tsx`: 이동 파랑, 재생 초록, 정지 파랑 막대), 소리 토글
+  (`audio/AudioToolbar.tsx`: 청록 스피커, 음소거 빨간 X), 키프레임(`keyframes/icons.tsx`: 12 격자를 `.sh-tool svg` 가 16 으로 늘려 흐리던
+  것을 16 격자로, 꺾쇠는 삼각형 + 작은 마름모 `KeyframeNavIcon`, 마름모는 없음 회색·애니메이션 파랑 빈 모양·키프레임 위 파랑 면).
+  글자색으로 칠하던 CSS(`media.css` 의 아이콘 색·편집본 accent, `keyframes.css` 의 토글 색 세 줄)는 지움.
+- **다크 테마 판단**: 팔레트는 테마와 상관없이 같은 값이라 어두운 바탕(`#2a2c32` 안팎)에서 `-dark` 윤곽·`line`·`ink` 는 거의 안 보인다.
+  그래서 큰 면은 `-light`(대비 10:1 이상), 기본색 면은 3:1 이상인 초록·파랑·청록만, `ink`·`line` 만으로 그린 아이콘은 두지 않음.
+  Playwright 로 툴바·캔버스·눌림·바탕 네 면과 비활성 0.35 를 1배·4배로 찍어 확인. 이 규칙은 DESIGN.md 7절 "편집기 적용" 에 적음.
+- **단색으로 남긴 것**: 메뉴 체크, 토스트 닫기 X, 타임라인 클립 연결 표시, 스티커 움직임 표시는 그림이 아니라 글자 같은 기호라 글자색을
+  따른다(7절에 예외로 명시). 전환 미리보기·템플릿 배치·파형·키프레임 마커·속도 곡선·스티커 원본은 아이콘이 아니라 그대로.
+- **문서**: DESIGN.md frontmatter 토큰(아이콘 26색, icon-large), 3절 작은 글자 규칙, 7절 0.1.3 계약 + 편집기 적용, 14절 켜짐(두 색 아이콘은 색
+  그대로), 4.20·4.21·4.22·4.28·4.29 의 아이콘 서술. CLAUDE.md 디자인 시스템 판 0.1.1 을 0.1.3 으로, 아이콘 규칙 두 줄.
+- **테스트**: `packages/editor/test/unit/shell/icons.test.tsx` 4건(16 격자, 팔레트 변수만이고 tokens.css 에 있음, 윤곽 사각형 x.5·면 사각형 정수,
+  유형 다섯 종이 서로 다름, 마름모 세 상태, 음소거 X, 재생 조작 다섯 버튼).
+- **버전**: 0.1.11 에서 0.1.12 (package.json 다섯, Cargo.toml, 두 lock).
+- **검증**: `npm run verify` 각 단계 통과(prettier, 바인딩 clippy -D warnings, 엔진 napi·wasm 14.07MB·음성 wasm 빌드, typecheck, cargo test 3,
+  단위 821(90 파일, 커버리지 93.4/84.8/91.9/97.0), 엔진 기능 224(26 파일), 워크플로 회귀, web·desktop 빌드). 데스크톱 스모크, 웹 e2e 165 통과
+  5 skip(1440·390), 데스크톱 xvfb e2e 8. 실제 웹 화면을 1440·390 으로 찍어 재생 조작 줄 아이콘 확인. Windows 엔진 cargo-xwin 다시 빌드
+  (`engineVersion` 0.1.12). 검증 중간에 기계 부하로 무거운 단계는 `heavy.sh`(동시 2개, nice 10, cargo -j 4)로 돌림.
+- **다음**: 사용자 Windows 에서 0.1.12 인스톨러로 툴바·트리 아이콘 확인.
 
 ## 2026-11-18 - Nightly CI 실패 원인 두 건 수정 및 스케줄 비활성화
 

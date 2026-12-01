@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { useEditor } from '../../store';
 import { formatTimecode } from '../../engine/time';
 import { MonitorController } from './controller';
@@ -7,23 +7,49 @@ import { Scrubber } from './Scrubber';
 import { PLAYBACK_RATES, useMonitor } from './store';
 import { PLAYBACK_QUALITIES, type PlaybackQuality } from './quality';
 import { AudioToolbar } from '../audio/AudioToolbar';
+import { IC, ICON16, face } from '../../shell/icon-palette';
 import './monitor.css';
 
-const ICON = {
-  start: 'M3 2h2v12H3zM13 2v12L6 8z',
-  back: 'M12 2v12L4 8z',
-  play: 'M4 2l9 6-9 6z',
-  pause: 'M3 2h4v12H3zM9 2h4v12H9z',
-  forward: 'M4 2v12l8-6z',
-  end: 'M11 2h2v12h-2zM3 2v12l7-6z',
+/**
+ * 재생 조작 아이콘(16 격자 두 색 평면 그림, DESIGN.md 7절·4.29). 이동은 파랑(밝은 면 + 진한 윤곽), 재생은 초록.
+ * 재생 중 정지 모양은 같은 버튼이라 파랑 막대 두 개, 켜짐은 버튼 면(aria-pressed)이 표시한다.
+ */
+const ICON: Record<'start' | 'back' | 'play' | 'pause' | 'forward' | 'end', ReactElement> = {
+  start: (
+    <>
+      <rect x="2.5" y="2.5" width="2" height="11" {...face(IC.blueLight, IC.blueDark)} />
+      <path d="M13.5 2.5v11L6.5 8z" {...face(IC.blueLight, IC.blueDark)} />
+    </>
+  ),
+  back: (
+    <>
+      <path d="M9.5 3.5v9L3.5 8z" {...face(IC.blueLight, IC.blueDark)} />
+      <rect x="11.5" y="3.5" width="2" height="9" {...face(IC.blueLight, IC.blueDark)} />
+    </>
+  ),
+  play: <path d="M4.5 2.5v11L12.5 8z" {...face(IC.green, IC.greenDark)} />,
+  pause: (
+    <>
+      <rect x="3.5" y="2.5" width="3" height="11" {...face(IC.blueLight, IC.blueDark)} />
+      <rect x="9.5" y="2.5" width="3" height="11" {...face(IC.blueLight, IC.blueDark)} />
+    </>
+  ),
+  forward: (
+    <>
+      <rect x="2.5" y="3.5" width="2" height="9" {...face(IC.blueLight, IC.blueDark)} />
+      <path d="M6.5 3.5v9L12.5 8z" {...face(IC.blueLight, IC.blueDark)} />
+    </>
+  ),
+  end: (
+    <>
+      <path d="M2.5 2.5v11L9.5 8z" {...face(IC.blueLight, IC.blueDark)} />
+      <rect x="11.5" y="2.5" width="2" height="11" {...face(IC.blueLight, IC.blueDark)} />
+    </>
+  ),
 };
 
-function Icon({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-      <path d={d} />
-    </svg>
-  );
+function Icon({ name }: { name: keyof typeof ICON }) {
+  return <svg {...ICON16}>{ICON[name]}</svg>;
 }
 
 /**
@@ -131,7 +157,7 @@ export function MonitorPanel() {
       </div>
       <div className="sh-toolbar mon-transport ve-transport" role="toolbar" aria-label="재생 조작">
         <button type="button" className="sh-tool" title="처음으로 (Home)" aria-label="처음으로" disabled={disabled} onClick={() => void ctl()?.goToStart()}>
-          <Icon d={ICON.start} />
+          <Icon name="start" />
         </button>
         <button
           type="button"
@@ -141,7 +167,7 @@ export function MonitorPanel() {
           disabled={disabled}
           onClick={() => void ctl()?.step(-1)}
         >
-          <Icon d={ICON.back} />
+          <Icon name="back" />
         </button>
         <button
           type="button"
@@ -152,7 +178,7 @@ export function MonitorPanel() {
           disabled={disabled}
           onClick={() => ctl()?.toggle()}
         >
-          <Icon d={playing || preparing ? ICON.pause : ICON.play} />
+          <Icon name={playing || preparing ? 'pause' : 'play'} />
         </button>
         <button
           type="button"
@@ -162,10 +188,10 @@ export function MonitorPanel() {
           disabled={disabled}
           onClick={() => void ctl()?.step(1)}
         >
-          <Icon d={ICON.forward} />
+          <Icon name="forward" />
         </button>
         <button type="button" className="sh-tool" title="끝으로 (End)" aria-label="끝으로" disabled={disabled} onClick={() => void ctl()?.goToEnd()}>
-          <Icon d={ICON.end} />
+          <Icon name="end" />
         </button>
         <span className="sh-separator" />
         <select

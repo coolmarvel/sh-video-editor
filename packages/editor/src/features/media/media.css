@@ -53,7 +53,6 @@
   flex: none;
   width: var(--sh-size-icon);
   height: var(--sh-size-icon);
-  color: var(--sh-color-text-secondary);
 }
 .ve-media-thumb {
   flex: none;
@@ -93,9 +92,6 @@
   color: var(--sh-color-accent);
   background: var(--sh-color-accent-subtle);
   border: var(--sh-border-width) solid var(--sh-color-border-strong);
-}
-.ve-media-label--edition .ve-media-icon {
-  color: var(--sh-color-accent);
 }
 .ve-media-details {
   flex: none;

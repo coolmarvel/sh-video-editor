@@ -1,7 +1,7 @@
 ---
 title: TODO
 created: 2026-10-14
-updated: 2026-10-15
+updated: 2026-12-01
 domain: development
 ---
 
@@ -34,4 +34,5 @@ domain: development
 
 - [ ] 데모 생성기 부동소수 결과가 데스크톱(C 라이브러리)과 웹(Rust libm)에서 마지막 비트가 가끔 다름. 플랫폼 사이 바이트 비교에만 영향, libm 으로 바꾸면 데모 렌더가 느려짐 (`crates/media/src/generators.rs`)
 - [ ] 템플릿 갤러리(인트로·세로 SNS·슬라이드쇼)
+- [ ] 타임라인·미디어 패널 툴바의 글자 버튼(자르기·삭제·가져오기 등)에 16 두 색 아이콘을 곁들일지. 지금은 글자만 (DESIGN.md 7절, `shell/icon-palette.ts`)
 - [ ] 웹 자동 자막·OPFS 보관을 Safari·Firefox 에서 확인 (Chromium 만 검증)

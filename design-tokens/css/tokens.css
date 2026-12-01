@@ -56,6 +56,32 @@
   --sh-color-stage-checker-b: #2a2c32;
   --sh-color-tree-line: #5e636d; /** 연결선 점선 */
   --sh-color-tree-box: #7b8490; /** [+]/[-] 상자 테두리 */
+  --sh-color-icon-blue: #2f7ed8; /** 입력 컨트롤·문서 동작 */
+  --sh-color-icon-blue-dark: #1a5499; /** blue 윤곽 */
+  --sh-color-icon-blue-light: #cfe3f9; /** blue 면 */
+  --sh-color-icon-green: #3aa14b; /** 추가·확인 */
+  --sh-color-icon-green-dark: #237a33; /** green 윤곽 */
+  --sh-color-icon-green-light: #d3eecf; /** green 면 */
+  --sh-color-icon-orange: #f28c1e; /** 계산·나누기 */
+  --sh-color-icon-orange-dark: #b0600d; /** orange 윤곽 */
+  --sh-color-icon-orange-light: #fde3c3; /** orange 면 */
+  --sh-color-icon-red: #e0413a; /** 삭제·경고 */
+  --sh-color-icon-red-dark: #a8261f; /** red 윤곽 */
+  --sh-color-icon-red-light: #fad5d2; /** red 면 */
+  --sh-color-icon-purple: #8c58c7; /** 섹션·구조 */
+  --sh-color-icon-purple-dark: #62389c; /** purple 윤곽 */
+  --sh-color-icon-purple-light: #e8dcf7; /** purple 면 */
+  --sh-color-icon-teal: #16a2a0; /** 데이터 */
+  --sh-color-icon-teal-dark: #0d7473; /** teal 윤곽 */
+  --sh-color-icon-teal-light: #caedec; /** teal 면 */
+  --sh-color-icon-yellow: #f7c531; /** 강조·폴더 */
+  --sh-color-icon-yellow-dark: #a27904; /** yellow 윤곽 */
+  --sh-color-icon-yellow-light: #fff1c2; /** yellow 면 */
+  --sh-color-icon-line: #56616f; /** 종이·중립 윤곽 */
+  --sh-color-icon-line-light: #a7b0bc; /** 종이 안 글줄·보조선 */
+  --sh-color-icon-ink: #2d3540; /** 글자 아이콘(B·I·U·fx 등) */
+  --sh-color-icon-paper: #ffffff; /** 종이 면 */
+  --sh-color-icon-paper-shade: #e2e7ee; /** 종이 접힌 귀·그늘 */
   --sh-shadow-raised: 2px 2px 4px 0px #00000080; /** 메뉴·팝오버·툴팁 */
   --sh-shadow-dialog: 3px 3px 6px 0px #00000099; /** 대화상자 */
   --sh-shadow-page: 2px 2px 0px 0px #00000059; /** 문서 스테이지 위 종이 */
@@ -72,6 +98,7 @@
   --sh-size-control-lg: 28px; /** 로그인 등 큰 입력 */
   --sh-size-tool-button: 24px;
   --sh-size-icon: 16px;
+  --sh-size-icon-large: 32px; /** 리본 큰 버튼 아이콘(16px 아이콘의 32 격자 그림, 2배 정수 배율) */
   --sh-size-titlebar: 28px; /** 프레임리스 앱 타이틀바 */
   --sh-size-menubar: 22px;
   --sh-size-toolbar: 30px;
